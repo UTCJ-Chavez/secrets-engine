@@ -18,7 +18,7 @@
 FROM golang:1.27-alpine AS build
 WORKDIR /src
 COPY . .
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local
+ENV CGO_ENABLED=0
 RUN mkdir /out \
  && go test -c -o /out/client.test ./client \
  && go test -c -o /out/plugin.test ./plugin \
