@@ -29,7 +29,7 @@ jobs:
           } > prompt.txt
       - name: Install Copilot CLI
         if: env.COPILOT_GITHUB_TOKEN != ''
-        run: npm install -g @github/copilot
+        run: npm install -g @github/copilot@1.0.118
       - name: Ask GitHub Copilot
         id: ai
         if: env.COPILOT_GITHUB_TOKEN != ''
