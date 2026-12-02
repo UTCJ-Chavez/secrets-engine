@@ -24,7 +24,7 @@ jobs:
       # Docker Hub credentials and the Docker Build Cloud builder are only
       # available to same-repo events. Fork PRs run without secrets, so they
       # fall back to a local buildx builder (slower, no shared cache).
-      IS_TRUSTED: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+      IS_TRUSTED: ${{ github.repository == 'docker/secrets-engine' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
     steps:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
