@@ -25,7 +25,7 @@ FROM ghcr.io/google/addlicense:${ADDLICENSE_VERSION} AS addlicense
 
 FROM --platform=${BUILDPLATFORM} golangci/golangci-lint:${GOLANGCI_LINT_VERSION}-alpine AS lint-base
 
-FROM --platform=${BUILDPLATFORM} tonistiigi/xx AS xx
+FROM --platform=${BUILDPLATFORM} tonistiigi/xx:1.10.0 AS xx
 # osxcross contains the MacOSX cross toolchain for xx
 FROM --platform=${BUILDPLATFORM} crazymax/osxcross:${OSXCROSS_VERSION}-alpine AS osxcross
 
