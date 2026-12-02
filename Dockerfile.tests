@@ -30,4 +30,4 @@ LABEL org.opencontainers.image.source="https://github.com/UTCJ-Chavez/secrets-en
       org.opencontainers.image.description="Secrets Engine unit tests"
 COPY --from=build /out/ /tests/
 COPY scripts/run-image-tests.sh /usr/local/bin/run-tests
-ENTRYPOINT ["run-tests"]
+ENTRYPOINT ["sh", "/usr/local/bin/run-tests"]
