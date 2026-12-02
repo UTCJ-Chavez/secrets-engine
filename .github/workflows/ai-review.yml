@@ -4,16 +4,22 @@ on:
 permissions:
   contents: read
   pull-requests: write
-  models: read
 jobs:
   review:
     name: AI review
     runs-on: ubuntu-latest
+    env:
+      COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_PAT }}
     steps:
+      - name: Skip when the Copilot token is not configured
+        if: env.COPILOT_GITHUB_TOKEN == ''
+        run: echo "COPILOT_PAT secret is not configured; skipping the AI review."
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        if: env.COPILOT_GITHUB_TOKEN != ''
         with:
           fetch-depth: 0
       - name: Prepare prompt with the diff
+        if: env.COPILOT_GITHUB_TOKEN != ''
         run: |
           {
             echo "Review this pull request diff of a Go project that handles secrets."
@@ -21,12 +27,18 @@ jobs:
             echo
             git diff "origin/${{ github.base_ref }}...HEAD" | head -c 20000
           } > prompt.txt
-      - name: Ask GitHub Models
+      - name: Install Copilot CLI
+        if: env.COPILOT_GITHUB_TOKEN != ''
+        run: npm install -g @github/copilot
+      - name: Ask GitHub Copilot
         id: ai
-        uses: actions/ai-inference@b81b2afb8390ee6839b494a404766bef6493c7d9 # v1.2.8
+        if: env.COPILOT_GITHUB_TOKEN != ''
+        uses: actions/ai-inference@2c43c91ae16266ca159d311430343c67a5ffa222 # v3
         with:
           prompt-file: prompt.txt
+          model: ""
       - name: Comment on the pull request
+        if: env.COPILOT_GITHUB_TOKEN != ''
         env:
           GH_TOKEN: ${{ github.token }}
           RESPONSE_FILE: ${{ steps.ai.outputs.response-file }}
