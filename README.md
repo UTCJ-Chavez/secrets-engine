@@ -363,6 +363,11 @@ curl --unix-socket ~/Library/Caches/docker-secrets-engine/daemon.sock \
     -d '{"pattern": "myrealm/**"}'
 ```
 
+> **Linux:** the standalone socket is an abstract Unix socket,
+> `@docker-secrets-engine/<UID>/daemon.sock`, not a file. Query it with
+> `curl --abstract-unix-socket docker-secrets-engine/$(id -u)/daemon.sock ...`
+> instead of `--unix-socket`.
+
 The engine always returns secret values base64-encoded. Go's `json.Unmarshal`
 decodes them to `[]byte`.
 
